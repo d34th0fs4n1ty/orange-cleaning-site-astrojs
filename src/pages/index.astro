@@ -1,0 +1,28 @@
+---
+// Main landing page - Assembles all sections for the cleaning company website
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Services from '../components/Services.astro';
+import Pricing from '../components/Pricing.astro';
+import Guarantee from '../components/Guarantee.astro';
+import About from '../components/About.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout
+  title="[Company Name] - Professional Cleaning Services in Virginia"
+  description="Trusted cleaning services in Virginia with transparent pricing. Residential & commercial cleaning, deep cleaning, and specialized services. Quality guaranteed."
+>
+  <Header />
+  <main>
+    <Hero />
+    <Services />
+    <Pricing />
+    <Guarantee />
+    <About />
+    <Contact />
+  </main>
+  <Footer />
+</Layout>

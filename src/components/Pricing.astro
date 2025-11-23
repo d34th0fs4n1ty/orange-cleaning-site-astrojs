@@ -1,0 +1,296 @@
+---
+// Pricing section - Transparent pricing structure
+const pricingTiers = [
+  {
+    name: "Basic Clean",
+    price: "$0.15",
+    unit: "per sq ft",
+    description: "Perfect for regular maintenance and light cleaning needs",
+    features: [
+      "Surface cleaning",
+      "Vacuum & mop floors",
+      "Dust all surfaces",
+      "Kitchen & bathroom basics",
+      "Trash removal"
+    ],
+    popular: false
+  },
+  {
+    name: "Deep Clean",
+    price: "$0.25",
+    unit: "per sq ft",
+    description: "Comprehensive cleaning for a thoroughly fresh space",
+    features: [
+      "Everything in Basic",
+      "Detailed kitchen cleaning",
+      "Bathroom deep clean",
+      "Baseboards & trim",
+      "Window sills & frames",
+      "Inside cabinets (optional)"
+    ],
+    popular: true
+  },
+  {
+    name: "Premium Clean",
+    price: "$0.35",
+    unit: "per sq ft",
+    description: "Complete top-to-bottom cleaning service",
+    features: [
+      "Everything in Deep Clean",
+      "Interior windows",
+      "Appliance cleaning",
+      "Wall spot cleaning",
+      "Light fixture cleaning",
+      "Detailed attention throughout"
+    ],
+    popular: false
+  }
+];
+
+const addOns = [
+  { service: "Interior Windows", price: "$3-5 per window" },
+  { service: "Refrigerator Deep Clean", price: "$35" },
+  { service: "Oven Deep Clean", price: "$45" },
+  { service: "Laundry Service", price: "$25 per load" },
+  { service: "Organization Services", price: "$40/hour" }
+];
+---
+
+<section id="pricing" class="section pricing">
+  <div class="container">
+    <div class="section-header">
+      <h2>Transparent <span class="accent-text">Pricing</span></h2>
+      <p class="section-subtitle">
+        No hidden fees. No surprises. Just honest, straightforward pricing based on your space.
+      </p>
+    </div>
+
+    <div class="pricing-grid">
+      {pricingTiers.map((tier) => (
+        <article class:list={["pricing-card", { popular: tier.popular }]}>
+          {tier.popular && <div class="popular-badge">Most Popular</div>}
+          <h3 class="tier-name">{tier.name}</h3>
+          <div class="tier-price">
+            <span class="price">{tier.price}</span>
+            <span class="unit">{tier.unit}</span>
+          </div>
+          <p class="tier-description">{tier.description}</p>
+          <ul class="tier-features" role="list">
+            {tier.features.map((feature) => (
+              <li>
+                <svg class="check-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                {feature}
+              </li>
+            ))}
+          </ul>
+          <a href="#contact" class="btn btn-pricing">Get Started</a>
+        </article>
+      ))}
+    </div>
+
+    <div class="pricing-note">
+      <p><strong>Example:</strong> A 1,500 sq ft home with our Deep Clean service = $375</p>
+      <p class="small-text">Minimum service charge of $100 applies. Final quote based on home assessment.</p>
+    </div>
+
+    <div class="add-ons">
+      <h3>Add-On Services</h3>
+      <div class="add-ons-grid">
+        {addOns.map((addon) => (
+          <div class="addon-item">
+            <span class="addon-service">{addon.service}</span>
+            <span class="addon-price">{addon.price}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .pricing {
+    background-color: var(--color-primary);
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .section-subtitle {
+    font-size: 1.1rem;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .pricing-card {
+    background-color: var(--color-secondary);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-lg);
+    border: 2px solid var(--color-tertiary);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    transition: all var(--transition-normal);
+  }
+
+  .pricing-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--color-accent);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+  }
+
+  .pricing-card.popular {
+    border-color: var(--color-accent);
+    background-color: var(--color-tertiary);
+  }
+
+  .popular-badge {
+    position: absolute;
+    top: -12px;
+    right: var(--spacing-md);
+    background-color: var(--color-accent);
+    color: var(--color-primary);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--radius-md);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .tier-name {
+    color: var(--color-accent);
+    margin-bottom: var(--spacing-sm);
+    font-size: 1.75rem;
+  }
+
+  .tier-price {
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .price {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    line-height: 1;
+  }
+
+  .unit {
+    color: var(--color-text-muted);
+    font-size: 1rem;
+    margin-left: var(--spacing-xs);
+  }
+
+  .tier-description {
+    margin-bottom: var(--spacing-md);
+    color: var(--color-text-secondary);
+    min-height: 50px;
+  }
+
+  .tier-features {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--spacing-md) 0;
+    flex-grow: 1;
+  }
+
+  .tier-features li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-xs);
+    margin-bottom: var(--spacing-xs);
+    color: var(--color-text-secondary);
+    font-size: 0.95rem;
+  }
+
+  .check-icon {
+    width: 20px;
+    height: 20px;
+    color: var(--color-accent);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .btn-pricing {
+    width: 100%;
+    margin-top: auto;
+  }
+
+  .pricing-note {
+    background-color: var(--color-secondary);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-lg);
+    text-align: center;
+    border-left: 4px solid var(--color-accent);
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .pricing-note p {
+    margin-bottom: var(--spacing-xs);
+  }
+
+  .pricing-note strong {
+    color: var(--color-accent);
+  }
+
+  .small-text {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+  }
+
+  .add-ons {
+    background-color: var(--color-secondary);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-lg);
+  }
+
+  .add-ons h3 {
+    text-align: center;
+    margin-bottom: var(--spacing-md);
+    color: var(--color-accent);
+  }
+
+  .add-ons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--spacing-sm);
+  }
+
+  .addon-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-sm);
+    background-color: var(--color-tertiary);
+    border-radius: var(--radius-md);
+  }
+
+  .addon-service {
+    color: var(--color-text-secondary);
+  }
+
+  .addon-price {
+    color: var(--color-accent);
+    font-weight: 600;
+  }
+
+  @media (max-width: 768px) {
+    .pricing-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .add-ons-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

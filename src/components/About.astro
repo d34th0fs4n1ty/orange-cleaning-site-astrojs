@@ -1,0 +1,219 @@
+---
+// About section - Company information and Virginia focus
+const stats = [
+  { number: "500+", label: "Happy Clients" },
+  { number: "5+", label: "Years Experience" },
+  { number: "10,000+", label: "Sq Ft Cleaned" },
+  { number: "100%", label: "Satisfaction Rate" }
+];
+---
+
+<section id="about" class="section about">
+  <div class="container">
+    <div class="about-content">
+      <div class="about-text">
+        <h2>About <span class="accent-text">[Company Name]</span></h2>
+        <p class="lead">
+          Your trusted cleaning partner in Virginia, dedicated to delivering exceptional service with integrity and professionalism.
+        </p>
+        <p>
+          Founded with a simple mission: to provide transparent, high-quality cleaning services to our Virginia community.
+          We understand that inviting someone into your home or business is a matter of trust, which is why we've built
+          our reputation on reliability, attention to detail, and genuine care for our clients.
+        </p>
+        <p>
+          Serving communities across Virginia, we've developed deep roots in the area and take pride in being part of
+          the neighborhoods we serve. Our team of professional cleaners is carefully selected, thoroughly trained, and
+          committed to exceeding your expectations with every visit.
+        </p>
+        <div class="about-highlights">
+          <div class="highlight">
+            <h4>Our Mission</h4>
+            <p>To provide spotless spaces and peace of mind through transparent pricing, exceptional quality, and unwavering commitment to customer satisfaction.</p>
+          </div>
+          <div class="highlight">
+            <h4>Why Choose Us</h4>
+            <p>We combine professional expertise with personal care, treating every space as if it were our own. No hidden fees, no surprises—just honest, quality service.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-stats">
+        {stats.map((stat) => (
+          <div class="stat-card">
+            <div class="stat-number">{stat.number}</div>
+            <div class="stat-label">{stat.label}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="service-areas">
+      <h3>Serving Virginia Communities</h3>
+      <p class="areas-intro">
+        We proudly serve residential and commercial clients throughout Virginia, including:
+      </p>
+      <div class="areas-grid">
+        <div class="area-item">[City/County Name]</div>
+        <div class="area-item">[City/County Name]</div>
+        <div class="area-item">[City/County Name]</div>
+        <div class="area-item">[City/County Name]</div>
+        <div class="area-item">[City/County Name]</div>
+        <div class="area-item">[City/County Name]</div>
+      </div>
+      <p class="areas-note">
+        Don't see your area? <a href="#contact">Contact us</a> to check if we serve your location.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about {
+    background-color: var(--color-primary);
+  }
+
+  .about-content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .about-text h2 {
+    margin-bottom: var(--spacing-md);
+  }
+
+  .lead {
+    font-size: 1.3rem;
+    color: var(--color-text-primary);
+    font-weight: 500;
+    margin-bottom: var(--spacing-md);
+    line-height: 1.6;
+  }
+
+  .about-text p {
+    margin-bottom: var(--spacing-sm);
+    line-height: 1.8;
+  }
+
+  .about-highlights {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-md);
+  }
+
+  .highlight {
+    background-color: var(--color-secondary);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-lg);
+    border-left: 3px solid var(--color-accent);
+  }
+
+  .highlight h4 {
+    color: var(--color-accent);
+    margin-bottom: var(--spacing-xs);
+  }
+
+  .highlight p {
+    margin: 0;
+    font-size: 0.95rem;
+  }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: var(--spacing-md);
+  }
+
+  .stat-card {
+    background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-tertiary) 100%);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-lg);
+    text-align: center;
+    border: 1px solid rgba(230, 126, 34, 0.2);
+    transition: all var(--transition-normal);
+  }
+
+  .stat-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--color-accent);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  }
+
+  .stat-number {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--color-accent);
+    line-height: 1;
+    margin-bottom: var(--spacing-xs);
+  }
+
+  .stat-label {
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .service-areas {
+    background-color: var(--color-secondary);
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-lg);
+    text-align: center;
+  }
+
+  .service-areas h3 {
+    color: var(--color-accent);
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .areas-intro {
+    margin-bottom: var(--spacing-md);
+    font-size: 1.1rem;
+  }
+
+  .areas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+  }
+
+  .area-item {
+    background-color: var(--color-tertiary);
+    padding: var(--spacing-sm);
+    border-radius: var(--radius-md);
+    color: var(--color-text-secondary);
+    transition: all var(--transition-fast);
+  }
+
+  .area-item:hover {
+    color: var(--color-accent);
+    transform: translateX(4px);
+  }
+
+  .areas-note {
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+  }
+
+  .areas-note a {
+    font-weight: 600;
+  }
+
+  @media (max-width: 768px) {
+    .about-stats {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .areas-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .stat-number {
+      font-size: 2rem;
+    }
+  }
+</style>
